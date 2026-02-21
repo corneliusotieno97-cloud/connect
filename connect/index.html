@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <title>user Dashboard</title>
+        <style></style>
+               <boady> { font-family: arial; text- align: center;}
+            .card{
+                display: inline-block;
+                pading:  20px;
+                margin: 10px;
+                border-radius: 10px;
+                color:#d4a017;
+                width: 150px
+            }
+            .online{backgroung: green;}
+            .offline{backgroung: grey;}
+            .active {backgroung :blue;}
+            .banned{background: red;}
+            </style>
+        </head>
+        <body>
+            <h1>user statistics</h1>
+        </div class= "card online">
+        <h2 id="online">0</h2>
+        <p>Online User</p>
+    </div>
+     <div class="card offline">
+        <h2 id="offline">0</h2>
+        <p>Offline users</p>
+     </div>
+
+
+     <div class="card active">
+        <h2 id="active">0</h2>
+        <p>Active Account</p>
+     </div>
+
+     <div class=" card banned">
+        <h2 id="banned">0</h2>
+        <p>Banned Account</p>
+     </div>
+      <script>
+      fetch("http://localhost:3000/user/stats")
+      .then(res =>res.json())
+      .then(data=>{
+        document.getElementById("online")
+        document.getElementById("offline")
+        document.getElementById("active")
+        document.getElementById("banned")
+});
+</script>
+
+        </body>
+        </html>
